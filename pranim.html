@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRANIMI — Hapi 1 & 2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>PRANIMI</h1>
+
+  <!-- HAPI 1: Klienti -->
+  <section class="card" id="hapi1">
+    <h2>Hapi 1 — Klienti</h2>
+    <div class="input-row">
+      <div>
+        <label>Emri & Mbiemri*</label>
+        <input id="name" type="text" placeholder="p.sh. Arben R.">
+      </div>
+      <div>
+        <label>Telefoni*</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="btn-ghost badge">+383</span>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="44177778" pattern="[0-9]*">
+        </div>
+        <div class="small">Shkruaj vetëm shifrat — prefiksi +383 vlen automatikisht.</div>
+      </div>
+      <div>
+        <label>Foto klient (opsionale)</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-photo" id="btnClientPhoto"><img src="assets/icon-camera.svg" width="18" height="18" alt="">Foto</button>
+          <img class="thumb" id="clientThumb" alt="preview">
+          <input id="clientFile" type="file" accept="image/*" capture="environment" style="display:none">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAPI 2: Copat & m2 -->
+  <section class="card" id="hapi2">
+    <h2>Hapi 2 — Tepiha & Staza</h2>
+    <div class="notice">👉 <b>Matje së pari:</b> Kliko një chip <b>m²</b> për të <b>shtuar rresht</b> me atë vlerë. Ose zgjidh <b>Copat</b> (1–9 ose <b>+</b>) për të hapur shumicën e rreshtave njëherësh.</div>
+
+    <div class="grid">
+      <!-- TEPIHA -->
+      <section class="card" id="sec-tepiha">
+        <h2>Tepiha</h2>
+        <label>Copat (1–9 + +)</label>
+        <div class="chips chips-pieces">
+          <div class="chip chip-blue" data-pieces="1">1</div>
+          <div class="chip chip-blue" data-pieces="2">2</div>
+          <div class="chip chip-blue" data-pieces="3">3</div>
+          <div class="chip chip-blue" data-pieces="4">4</div>
+          <div class="chip chip-blue" data-pieces="5">5</div>
+          <div class="chip chip-blue" data-pieces="6">6</div>
+          <div class="chip chip-blue" data-pieces="7">7</div>
+          <div class="chip chip-blue" data-pieces="8">8</div>
+          <div class="chip chip-blue" data-pieces="9">9</div>
+          <div class="chip chip-blue" data-action="manualPieces">+</div>
+        </div>
+        <label>m² (2.0 · 3.2 · 3.7 · 6.0 + Manual)</label>
+        <div class="chips chips-m2">
+          <div class="chip chip-green" data-m2="2.0">2.0</div>
+          <div class="chip chip-green" data-m2="3.2">3.2</div>
+          <div class="chip chip-green" data-m2="3.7">3.7</div>
+          <div class="chip chip-green" data-m2="6.0">6.0</div>
+          <div class="chip chip-green" data-action="manualM2">Manual</div>
+        </div>
+        <div class="toolbar" style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn btn-ghost" data-action="addRow">+ Rresht</button>
+          <button class="btn btn-ghost del" data-action="removeRow">– Rresht</button>
+        </div>
+        <div class="lines"></div>
+        <div class="total">Totali tepiha: <span class="m2">0.00 m²</span></div>
+      </section>
+
+      <!-- STAZA -->
+      <section class="card" id="sec-staza">
+        <h2>Staza</h2>
+        <label>Copat (1–9 + +)</label>
+        <div class="chips chips-pieces">
+          <div class="chip chip-blue" data-pieces="1">1</div>
+          <div class="chip chip-blue" data-pieces="2">2</div>
+          <div class="chip chip-blue" data-pieces="3">3</div>
+          <div class="chip chip-blue" data-pieces="4">4</div>
+          <div class="chip chip-blue" data-pieces="5">5</div>
+          <div class="chip chip-blue" data-pieces="6">6</div>
+          <div class="chip chip-blue" data-pieces="7">7</div>
+          <div class="chip chip-blue" data-pieces="8">8</div>
+          <div class="chip chip-blue" data-pieces="9">9</div>
+          <div class="chip chip-blue" data-action="manualPieces">+</div>
+        </div>
+        <label>m² (1.5 · 2.0 · 2.2 · 3.0 + Manual)</label>
+        <div class="chips chips-m2">
+          <div class="chip chip-green" data-m2="1.5">1.5</div>
+          <div class="chip chip-green" data-m2="2.0">2.0</div>
+          <div class="chip chip-green" data-m2="2.2">2.2</div>
+          <div class="chip chip-green" data-m2="3.0">3.0</div>
+          <div class="chip chip-green" data-action="manualM2">Manual</div>
+        </div>
+        <div class="toolbar" style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn btn-ghost" data-action="addRow">+ Rresht</button>
+          <button class="btn btn-ghost del" data-action="removeRow">– Rresht</button>
+        </div>
+        <div class="lines"></div>
+        <div class="total">Totali staza: <span class="m2b">0.00 m²</span></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<!-- Footer fixed -->
+<div class="footer-fixed">
+  <div class="footer-inner">
+    <div class="totals">Totali: <span id="sum-all" class="m2">0.00 m²</span></div>
+    <div class="footer-actions">
+      <button class="btn" id="btnSave"><img src="assets/icon-save.svg" width="18" height="18" alt="">RUAJ DRAFT</button>
+      <button class="btn btn-ok" id="btnNext"><img src="assets/icon-next.svg" width="18" height="18" alt="">VAZHDO</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal card" id="modalPieces" style="display:none;position:fixed;inset:0;margin:auto;max-width:360px">
+  <h2>Copat (manual)</h2>
+  <input id="piecesVal" type="number" min="0" step="1" value="10">
+  <div class="input-row" style="justify-content:flex-end;margin-top:10px">
+    <button class="btn" id="cancelPieces">Anulo</button>
+    <button class="btn btn-ok" id="okPieces">Apliko</button>
+  </div>
+</div>
+
+<div class="modal card" id="modalM2" style="display:none;position:fixed;inset:0;margin:auto;max-width:360px">
+  <h2>m² (manual — shto rresht)</h2>
+  <input id="m2Val" type="number" min="0" step="0.01" value="12.8">
+  <div class="input-row" style="justify-content:flex-end;margin-top:10px">
+    <button class="btn" id="cancelM2">Anulo</button>
+    <button class="btn btn-ok" id="okM2">Shto</button>
+  </div>
+</div>
+
+<script>
+// Hapi 1: foto klient + phone prefix
+const btnClientPhoto = document.getElementById('btnClientPhoto');
+const clientFile = document.getElementById('clientFile');
+const clientThumb = document.getElementById('clientThumb');
+btnClientPhoto?.addEventListener('click',()=>clientFile.click());
+clientFile?.addEventListener('change',()=>{
+  const f=clientFile.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=e=>{ clientThumb.src=e.target.result; clientThumb.style.display='inline-block';};
+  r.readAsDataURL(f);
+});
+
+// Shërbim i thjeshtë "persist" në localStorage (RUAJ DRAFT)
+function saveDraft(){
+  const name = (document.getElementById('name')?.value||'').trim();
+  const phone = (document.getElementById('phone')?.value||'').trim();
+  const data = { name, phone, tepiha: dumpSection('sec-tepiha'), staza: dumpSection('sec-staza') };
+  localStorage.setItem('pranim_draft', JSON.stringify(data));
+  alert('Draft u ruajt lokalisht (browser).');
+}
+function dumpSection(id){
+  const root=document.getElementById(id);
+  const lines=[...root.querySelectorAll('.lines .line')].map(line=>{
+    return { m2: parseFloat(line.querySelector('input[type=number]')?.value||'0')||0 };
+  });
+  return lines;
+}
+function calcAll(){
+  const parts=[...document.querySelectorAll('.total span')].map(e=>parseFloat((e.textContent||'0').replace(/[^0-9.]/g,''))||0);
+  const all=parts.reduce((a,b)=>a+b,0);
+  document.getElementById('sum-all').textContent=(all||0).toFixed(2)+' m²';
+}
+
+// Footer buttons
+document.getElementById('btnSave').addEventListener('click', saveDraft);
+document.getElementById('btnNext').addEventListener('click', ()=>{
+  // thjesht demo: verifikim minimal
+  const name=(document.getElementById('name')?.value||'').trim();
+  const phone=(document.getElementById('phone')?.value||'').trim();
+  if(!name || !phone){ alert('Plotëso Emrin dhe Telefonin para se të vazhdosh.'); return; }
+  alert('OK! Do kalojmë në Pastrim (placeholder për tani).');
+});
+
+// ===== Hapi 2: Sektori (measurement-first + pieces bulk) =====
+function makeSection(rootId,label){
+  const root=document.getElementById(rootId);
+  const chipsPieces=root.querySelector('.chips-pieces');
+  const chipsM2=root.querySelector('.chips-m2');
+  const lines=root.querySelector('.lines');
+  const sumEl=root.querySelector('.total span');
+
+  function recalc(){
+    let s=0; lines.querySelectorAll('input[type=number]').forEach(i=>{ s+=parseFloat(i.value||'0')||0; });
+    sumEl.textContent=(s||0).toFixed(2)+' m²'; calcAll();
+  }
+  function addRow(val=0){
+    const i=lines.children.length+1;
+    const row=document.createElement('div');
+    row.className='line';
+    row.innerHTML=`
+      <div class="idx">${label} ${i}</div>
+      <span class="badge">m²</span>
+      <input type="number" step="0.01" min="0" value="${val}">
+      <button class="btn btn-photo"><img src="assets/icon-camera.svg" width="16" height="16" alt="">Foto</button>
+      <img class="thumb" alt="preview">
+      <input type="file" accept="image/*" capture="environment" style="display:none">
+      <button class="btn del" data-action="delRow">Fshi</button>
+    `;
+    const inp=row.querySelector('input[type=number]');
+    const btn=row.querySelector('.btn-photo');
+    const file=row.querySelector('input[type=file]');
+    const img=row.querySelector('.thumb');
+    const del=row.querySelector('[data-action=delRow]');
+
+    inp.addEventListener('input',recalc);
+    btn.addEventListener('click',()=>file.click());
+    file.addEventListener('change',()=>{
+      const f=file.files[0]; if(!f) return;
+      const r=new FileReader(); r.onload=e=>{ img.src=e.target.result; img.style.display='inline-block'; }; r.readAsDataURL(f);
+    });
+    del.addEventListener('click',()=>{ row.remove(); recalc(); renumber(); });
+
+    lines.appendChild(row);
+    recalc();
+  }
+  function setRows(n){
+    n=Math.max(0,parseInt(n||'0',10)||0);
+    const current=lines.children.length;
+    if(n>current){ for(let k=current;k<n;k++) addRow(0); }
+    else if(n<current){ for(let k=current;k>n;k--) lines.removeChild(lines.lastElementChild); recalc(); renumber(); }
+  }
+  function renumber(){
+    [...lines.children].forEach((row,idx)=>{
+      const idxEl=row.querySelector('.idx'); idxEl.textContent = `${label} ${idx+1}`;
+    });
+  }
+
+  // handlers
+  chipsPieces.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip'); if(!chip) return;
+    if(chip.dataset.action==='manualPieces'){ openPiecesModal(sectionAPI); return; }
+    const n=parseInt(chip.dataset.pieces,10); setRows(n);
+    chipsPieces.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active');
+  });
+  chipsM2.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip'); if(!chip) return;
+    if(chip.dataset.action==='manualM2'){ openM2Modal(sectionAPI); return; }
+    addRow(parseFloat(chip.dataset.m2||'0')||0);
+    chipsM2.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); chip.classList.add('active');
+  });
+
+  // Toolbar buttons
+  root.querySelector('[data-action=addRow]').addEventListener('click',()=>addRow(0));
+  root.querySelector('[data-action=removeRow]').addEventListener('click',()=>{
+    if(lines.lastElementChild){ lines.removeChild(lines.lastElementChild); recalc(); renumber(); }
+  });
+
+  const sectionAPI = { addRow, setRows };
+  return sectionAPI;
+}
+
+// Shared modals
+const modalPieces=document.getElementById('modalPieces');
+const piecesVal=document.getElementById('piecesVal');
+const modalM2=document.getElementById('modalM2');
+const m2Val=document.getElementById('m2Val');
+let activeForPieces=null; let activeForM2=null;
+
+window.openPiecesModal=(api)=>{ activeForPieces=api; piecesVal.value=10; modalPieces.style.display='block'; };
+window.openM2Modal=(api)=>{ activeForM2=api; m2Val.value='12.8'; modalM2.style.display='block'; };
+document.getElementById('cancelPieces').onclick=()=> modalPieces.style.display='none';
+document.getElementById('okPieces').onclick=()=>{ const n=parseInt(piecesVal.value||'0',10)||0; activeForPieces.setRows(n); modalPieces.style.display='none'; };
+document.getElementById('cancelM2').onclick=()=> modalM2.style.display='none';
+document.getElementById('okM2').onclick=()=>{ const v=parseFloat(m2Val.value||'0')||0; activeForM2.addRow(v); modalM2.style.display='none'; };
+
+// Instantiate sections
+const tepihaAPI = makeSection('sec-tepiha','Tepih');
+const stazaAPI  = makeSection('sec-staza','Staza');
+</script>
+</body>
+</html>
